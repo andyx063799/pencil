@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Only the Latin subsets are shipped. The UI is Spanish/English, so bundling
+ * the Vietnamese, Cyrillic and Greek subsets from the Fontsource packages
+ * would add ~200 kB of fonts that are never used.
+ */
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Source Serif 4 Variable", Georgia, serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+    --t-canvas: #ffffff;
+    --t-sidebar: #f5f5f4;
+    --t-elevated: #fafaf9;
+    --t-border: #e4e4e7;
+    --t-text: #18181b;
+    --t-muted: #71717a;
+    --t-accent: #2563eb;
+    --t-accent-ink: #ffffff;
+  }
+
+  :root.dark {
+    --t-canvas: #111215;
+    --t-sidebar: #141519;
+    --t-elevated: #1e1f24;
+    --t-border: #27272a;
+    --t-text: #f4f4f5;
+    --t-muted: #a1a1aa;
+    --t-accent: #7c3aed;
+    --t-accent-ink: #ffffff;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-serif-prose {
+  font-family: var(--font-serif);
+}
+
+.font-writing-sans {
+  font-family: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/*
+ * Interface font size.
+ *
+ * The user picks a size for the chrome only, so we scale the font-size tokens
+ * instead of the root font-size: rem-based spacing (heights, paddings, icons)
+ * keeps its proportions. These rules stay outside @layer so they win over the
+ * Tailwind utilities. The manuscript resets the tokens below because its type
+ * is controlled by the editor and reading settings.
+ */
+:root {
+  --ui-font-scale: 1;
+  --text-xs: calc(0.75rem * var(--ui-font-scale));
+  --text-sm: calc(0.875rem * var(--ui-font-scale));
+  --text-base: calc(1rem * var(--ui-font-scale));
+  --text-lg: calc(1.125rem * var(--ui-font-scale));
+  --text-xl: calc(1.25rem * var(--ui-font-scale));
+  --text-2xl: calc(1.5rem * var(--ui-font-scale));
+}
+
+.text-\[10px\] {
+  font-size: calc(10px * var(--ui-font-scale));
+}
+
+.text-\[11px\] {
+  font-size: calc(11px * var(--ui-font-scale));
+}
+
+.text-\[13px\] {
+  font-size: calc(13px * var(--ui-font-scale));
+}
+
+.pencil-manuscript {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+}
+
+.pencil-manuscript .text-\[11px\] {
+  font-size: 11px;
+}
+
+.pencil-manuscript .text-\[13px\] {
+  font-size: 13px;
+}
+
+/* Named local dark theme palette mappings (Matrix, Neonwave, Verde, Azul, Nord, Dracula) */
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) body,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#111215\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#0E0F12\] {
+  background-color: var(--t-canvas);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#141519\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#16171B\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#18191D\] {
+  background-color: var(--t-sidebar);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#1E1F24\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#1E2026\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#17181D\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#24262C\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-\[\#2C2E36\],
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-zinc-900,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-zinc-900\/40,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-zinc-900\/50,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-zinc-900\/60,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-zinc-950,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:bg-zinc-800 {
+  background-color: var(--t-elevated);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:border-zinc-800,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:border-zinc-800\/80,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:border-zinc-700,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:divide-zinc-800,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:divide-zinc-800\/70 {
+  border-color: var(--t-border);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-zinc-50,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-zinc-100,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-zinc-200 {
+  color: var(--t-text);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-zinc-300,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-zinc-400,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-zinc-500 {
+  color: var(--t-muted);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .bg-blue-600 {
+  background-color: var(--t-accent);
+  color: var(--t-accent-ink);
+}
+
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-blue-400,
+html.dark[data-vault-theme]:not([data-vault-theme="default-dark"]):not([data-vault-theme="default-light"]) .dark\:text-blue-300 {
+  color: var(--t-accent);
+}
+
+html.dark[data-vault-theme="matrix"] {
+  font-feature-settings: "cv02", "cv03";
+}
+
+/* Custom subtle scrollbars for desktop IDE feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+}
+
+/* Long live-preview notes: skip painting offscreen lines. The active line is
+ * rendered as a textarea without this class so editing stays responsive. */
+.pencil-live-line {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 28px;
+}
+
+.pencil-print-root {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  body > #root {
+    display: none !important;
+  }
+
+  .pencil-print-root {
+    display: block !important;
+    width: 100%;
+    padding: 0;
+    background: #ffffff !important;
+    color: #18181b !important;
+    font-family: var(--font-sans);
+    font-size: 13pt;
+    line-height: 1.65;
+  }
+
+  .pencil-print-root h1 {
+    margin: 0 0 1rem;
+    font-size: 22pt;
+    line-height: 1.2;
+  }
+
+  .pencil-print-root * {
+    color: #18181b !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .pencil-print-root img {
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+
+  .pencil-print-root a {
+    text-decoration: underline;
+  }
+}
+
